@@ -6,7 +6,7 @@ public static class Ui
     public static readonly Color Surface = Color.FromArgb(24, 38, 58);
     public static readonly Color Accent = Color.FromArgb(65, 220, 181);
     public static readonly Color Muted = Color.FromArgb(163, 182, 203);
-    public static Label Label(string text, int width = 220) => new() { Text = text, AutoSize = false, Width = width, Height = 34, TextAlign = ContentAlignment.MiddleLeft, ForeColor = Muted, Margin = new Padding(4) };
+    public static Label Label(string text, int width = 220) => new() { Text = text, AutoSize = false, Width = Math.Max(width, TextRenderer.MeasureText(text, SystemFonts.MessageBoxFont).Width + 20), Height = 34, TextAlign = ContentAlignment.MiddleLeft, ForeColor = Muted, Margin = new Padding(4) };
     public static Button Button(string text, EventHandler action, bool primary = false)
     {
         var button = new Button { Text = text, AutoSize = true, MinimumSize = new Size(115, 38), Height = 38, FlatStyle = FlatStyle.Flat, BackColor = primary ? Accent : Surface, ForeColor = primary ? Background : Color.White, Padding = new Padding(10, 3, 10, 3), Margin = new Padding(4), Cursor = Cursors.Hand };
@@ -39,8 +39,8 @@ public class StudioForm : Form
         ForeColor = Color.White;
         Font = new Font("Segoe UI", 10);
         AutoScaleMode = AutoScaleMode.Dpi;
-        var heading = new Panel { Dock = DockStyle.Top, Height = 124, Padding = new Padding(24) };
-        heading.Controls.Add(new Label { Text = subtitle, Location = new Point(26, 80), AutoSize = true, ForeColor = Ui.Muted });
+        var heading = new Panel { Dock = DockStyle.Top, Height = 142, Padding = new Padding(24) };
+        heading.Controls.Add(new Label { Text = subtitle, Location = new Point(26, 99), AutoSize = true, ForeColor = Ui.Muted });
         heading.Controls.Add(new Label { Text = title, Location = new Point(22, 34), AutoSize = true, Font = new Font("Segoe UI Semibold", 26) });
         heading.Controls.Add(new Label { Text = "YMH 219   /   " + number + "   /   EFECAN ÖNAL", Location = new Point(26, 12), AutoSize = true, ForeColor = Ui.Accent, Font = new Font("Segoe UI", 9) });
         Controls.Add(Body);
